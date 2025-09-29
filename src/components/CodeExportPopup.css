@@ -1,0 +1,254 @@
+/* src/components/CodeExportPopup.css - REVISED FOR EXACT MATCH */
+
+:root {
+  /* REVISED COLORS based on Figma screenshots */
+  --color-dark-bg-overlay: rgba(0, 0, 0, 0.7); /* For the dimmed background */
+  --color-dark-bg-popup: #2b2b2b; /* Main popup background */
+  --color-dark-bg-header-border: #3b3b3b; /* Header bottom border */
+  --color-dark-bg-tab-inactive: #3b3b3b; /* Inactive tab background */
+  --color-dark-bg-tab-active: #2b2b2b; /* Active tab background */
+  --color-dark-bg-option-group: #3b3b3b; /* Background for checkbox groups */
+  --color-dark-text-primary: #e0e0e0; /* Main text color */
+  --color-dark-text-secondary: #a0a0a0; /* Subtext, inactive elements */
+  --color-dark-border-subtle: #4a4a4a; /* Borders for checkboxes, etc. */
+  --color-dark-blue-accent: #2e7bff; /* Primary blue for active tab border, download button */
+  --color-dark-blue-checkmark: #2e7bff; /* Blue checkmark background */
+  --color-dark-tag-bg: #4a4a4a; /* "Zipped" tag background */
+}
+
+/* Global Reset/Base */
+.popup-overlay * {
+  box-sizing: border-box;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-dark-bg-overlay);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14px; /* Base font size for many elements */
+  color: var(--color-dark-text-primary);
+}
+
+.popup-container {
+  width: 440px; /* Adjusted width based on screenshot */
+  background-color: var(--color-dark-bg-popup);
+  border-radius: 8px; /* Slightly more rounded */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); /* Deeper shadow */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.popup-header {
+  padding: 18px 20px 16px; /* Adjusted padding */
+  border-bottom: 1px solid var(--color-dark-bg-header-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Align close button to top-right */
+}
+
+.popup-header h3 {
+  font-size: 16px; /* Figma looks like 16px */
+  font-weight: 500;
+  margin-bottom: 4px; /* Space between title and description */
+}
+
+.popup-header p {
+  font-size: 12px;
+  color: var(--color-dark-text-secondary);
+  line-height: 1.4;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--color-dark-text-secondary);
+  font-size: 20px; /* For the 'x' character */
+  cursor: pointer;
+  padding: 0; /* Remove default padding */
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: var(--color-dark-text-primary);
+}
+
+/* Tabs */
+.popup-tabs {
+  display: flex;
+  padding: 16px 20px 0; /* Padding for the tab buttons section */
+}
+
+.tab-button {
+  padding: 8px 16px;
+  margin-right: 8px;
+  background-color: var(--color-dark-bg-tab-inactive);
+  color: var(--color-dark-text-secondary);
+  border: none;
+  border-radius: 4px 4px 0 0; /* Rounded top corners only */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+  border-bottom: 2px solid transparent; /* To prevent layout shift when active */
+}
+
+.tab-button:hover:not(.active) {
+  background-color: #4a4a4a; /* Slightly lighter hover */
+}
+
+.tab-button.active {
+  background-color: var(--color-dark-bg-tab-active);
+  color: var(--color-dark-text-primary);
+  border-bottom: 2px solid var(--color-dark-blue-accent);
+}
+
+/* Content */
+.popup-content {
+  padding: 16px 20px; /* Content area padding */
+}
+
+/* Footer (For the main action button) */
+.popup-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--color-dark-bg-header-border);
+    text-align: right;
+}
+
+.download-button {
+    padding: 10px 18px; /* Adjusted padding */
+    background-color: var(--color-dark-blue-accent);
+    color: var(--color-dark-text-primary); /* White text */
+    border: none;
+    border-radius: 6px; /* Slightly more rounded */
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.download-button:hover {
+    background-color: #266ce0; /* Darker blue on hover */
+}
+
+/* Tab Content Specific Styles */
+.options-group {
+    margin-bottom: 16px; /* Space between groups */
+    padding: 16px;
+    background-color: var(--color-dark-bg-option-group);
+    border-radius: 6px; /* Consistent rounded corners */
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px; /* Space between individual options */
+}
+
+.option-item:last-child {
+    margin-bottom: 0; /* No margin after the last item in a group */
+}
+
+.option-item label {
+    margin-left: 10px; /* Space between checkbox and text */
+    font-size: 14px;
+    color: var(--color-dark-text-primary);
+    cursor: pointer; /* Indicate label is interactive */
+}
+
+.checkbox-container {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    min-width: 16px; /* Ensure space for checkbox */
+    height: 16px;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 16px;
+    width: 16px;
+    background-color: transparent; /* Transparent until checked */
+    border: 1px solid var(--color-dark-border-subtle);
+    border-radius: 4px; /* Slightly rounded checkbox */
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    border-color: var(--color-dark-text-primary); /* Highlight border on hover */
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--color-dark-blue-checkmark);
+  border-color: var(--color-dark-blue-checkmark);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 5px; /* Position of the checkmark */
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.zip-tag {
+    background-color: var(--color-dark-tag-bg);
+    color: var(--color-dark-text-secondary);
+    padding: 2px 8px; /* Adjusted padding */
+    border-radius: 4px;
+    font-size: 10px;
+    margin-left: auto; /* Pushes the tag to the right */
+    font-weight: 500;
+    letter-spacing: 0.5px; /* Slight letter spacing */
+}
+
+/* Icon for "Export as Next.js Project" */
+.export-icon {
+    font-size: 16px; /* Adjust size of the icon */
+    margin-right: 10px; /* Space between icon and label */
+    color: var(--color-dark-text-secondary); /* Icon color */
+    /* If using an actual SVG or font icon, you'd place it here */
+}
+
+/* Added specific style for the 'Export as Next.js Project' to visually match the icon */
+.option-with-icon {
+    display: flex;
+    align-items: center;
+    /* This will contain the icon, checkbox, and label */
+}

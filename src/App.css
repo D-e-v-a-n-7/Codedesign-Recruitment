@@ -1,0 +1,147 @@
+import React, { useState } from 'react';
+import './ExportPopup.scss';
+
+const ExportPopup = ({ onClose }) => {
+  const [activeTab, setActiveTab] = useState('HTML & CSS');
+  const [includeAssets, setIncludeAssets] = useState(true);
+  const [includeCustomCode, setIncludeCustomCode] = useState(true);
+  const [useAppDirectory, setUseAppDirectory] = useState(false);
+
+  const tabs = ['HTML & CSS', 'Next JS'];
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+  };
+
+  const handleDownload = () => {
+    console.log('Downloading...', {
+      activeTab,
+      includeAssets,
+      includeCustomCode,
+      useAppDirectory
+    });
+  };
+
+  const renderTabContent = () => {
+    if (activeTab === 'HTML & CSS') {
+      return (
+        <div className="tab-content">
+          <div className="export-option">
+            <div className="export-icon">📁</div>
+            <div className="export-details">
+              <h3>Export as HTML & CSS</h3>
+              <span className="export-format">Zipped</span>
+            </div>
+          </div>
+          
+          <div className="options-list">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={includeAssets}
+                onChange={(e) => setIncludeAssets(e.target.checked)}
+              />
+              <span className="checkmark"></span>
+              Include assets (images, styles, fonts, etc.)
+            </label>
+            
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={includeCustomCode}
+                onChange={(e) => setIncludeCustomCode(e.target.checked)}
+              />
+              <span className="checkmark"></span>
+              Include custom code
+            </label>
+          </div>
+        </div>
+      );
+    } else {
+      return (
+        <div className="tab-content">
+          <div className="export-option">
+            <div className="export-icon">⚛️</div>
+            <div className="export-details">
+              <h3>Export as Next JS Project</h3>
+              <span className="export-format">Zipped</span>
+            </div>
+          </div>
+          
+          <div className="options-list">
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={useAppDirectory}
+                onChange={(e) => setUseAppDirectory(e.target.checked)}
+              />
+              <span className="checkmark"></span>
+              Use app directory (Next JS v13+)
+            </label>
+            
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={includeAssets}
+                onChange={(e) => setIncludeAssets(e.target.checked)}
+              />
+              <span className="checkmark"></span>
+              Include assets (images, styles, fonts, etc.)
+            </label>
+            
+            <label className="checkbox-option">
+              <input
+                type="checkbox"
+                checked={includeCustomCode}
+                onChange={(e) => setIncludeCustomCode(e.target.checked)}
+              />
+              <span className="checkmark"></span>
+              Include custom code
+            </label>
+          </div>
+        </div>
+      );
+    }
+  };
+
+  return (
+    <div className="popup-overlay" onClick={onClose}>
+      <div className="popup-container" onClick={(e) => e.stopPropagation()}>
+        <div className="popup-header">
+          <h2>Code Export</h2>
+          <button className="close-button" onClick={onClose}>×</button>
+        </div>
+        
+        <div className="popup-body">
+          <p className="popup-subtitle">
+            Manage how you download your website's code.
+          </p>
+          
+          <div className="tabs-container">
+            <div className="tabs-header">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  className={`tab-button ${activeTab === tab ? 'active' : ''}`}
+                  onClick={() => handleTabChange(tab)}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+            
+            <div className="tabs-content">
+              {renderTabContent()}
+            </div>
+          </div>
+          
+          <button className="download-button" onClick={handleDownload}>
+            Download {activeTab === 'HTML & CSS' ? 'HTML CSS Project' : 'Next JS Project'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ExportPopup;
